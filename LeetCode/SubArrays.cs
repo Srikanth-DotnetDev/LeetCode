@@ -1,4 +1,4 @@
-﻿namespace Application.LeetCode_Examples
+﻿namespace LeetCode.Solutions
 {
     /* 
      2845. Count of Interesting Subarrays
@@ -51,27 +51,21 @@ It can be shown that there are no other interesting subarrays. So, the answer is
     {
         public static long CountInterestingSubarrays(IList<int> nums, int modulo, int k)
         {
-            int n = nums.Count;
+            // With prefix[i] = matches seen so far, a subarray is interesting when
+            // (prefix[r] - prefix[l]) % modulo == k. So for each r, count the earlier
+            // prefixes whose remainder is (prefix[r] - k) mod modulo.
             long ans = 0;
-            int[] prefix = new int[n + 1];
-            Dictionary<int, long> count = new();
-            count[0] = 1;
-            for (int i = 0; i < n; i++)
+            int prefix = 0;
+            Dictionary<int, long> seen = new() { [0] = 1 };
+            foreach (int num in nums)
             {
-                prefix[i + 1] = prefix[i] + (nums[i] % modulo == k ? 1 : 0);
-                int mod = prefix[i + 1] % modulo;
-                if (count.ContainsKey(mod))
+                if (num % modulo == k)
                 {
-                    ans += count[mod];
+                    prefix = (prefix + 1) % modulo;
                 }
-                if (count.ContainsKey(prefix[i + 1]))
-                {
-                    count[prefix[i + 1]]++;
-                }
-                else
-                {
-                    count[prefix[i + 1]] = 1;
-                }
+
+                ans += seen.GetValueOrDefault((prefix - k + modulo) % modulo);
+                seen[prefix] = seen.GetValueOrDefault(prefix) + 1;
             }
             return ans;
         }

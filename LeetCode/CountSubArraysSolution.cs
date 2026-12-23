@@ -1,4 +1,4 @@
-﻿namespace Application.LeetCode_Examples;
+﻿namespace LeetCode.Solutions;
 /* 2444. Count Subarrays With Fixed Bounds
 Hard
 Topics
