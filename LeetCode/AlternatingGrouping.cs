@@ -1,4 +1,4 @@
-﻿namespace Application.LeetCode_Examples;
+﻿namespace LeetCode.Solutions;
 
 /* 
 3208. Alternating Groups II
@@ -25,20 +25,15 @@ public static class AlternatingGrouping
     {
         int n = colors.Length;
         if (n < k) return 0;
+
+        // Walk the circle once, tracking the length of the current alternating run.
+        // Going k - 1 tiles past the end covers the groups that wrap around.
         int count = 0;
-        for (int i = 0; i < n; i++)
+        int run = 1;
+        for (int i = 1; i < n + k - 1; i++)
         {
-            bool isValidGroup = true;
-            for (int j = 0; j < k; j++)
-            {
-                if (colors[(i + j) % n] == colors[(i + j + 1) % n] &&
-                    colors[(i + j) % n] != colors[(i + j + 2) % n])
-                {
-                    isValidGroup = false;
-                    break;
-                }
-            }
-            if (isValidGroup)
+            run = colors[i % n] != colors[(i - 1) % n] ? run + 1 : 1;
+            if (run >= k)
             {
                 count++;
             }

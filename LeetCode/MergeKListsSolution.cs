@@ -1,4 +1,4 @@
-﻿namespace Application.LeetCode_Examples
+﻿namespace LeetCode.Solutions
 {
     public class ListNode(int val = 0, ListNode? next = null)
     {
@@ -34,33 +34,45 @@
 
             return dummy.Next;
         }
-        // write one more method with same functionality but better performance 
-        public static ListNode? MergeKListsOptimized(IList<ListNode?> lists)
+
+        /// <summary>Merges lists in pairs. Same O(N log k) time as the heap, without a heap; extra space is one O(k) array.</summary>
+        public static ListNode? MergeKListsByPairs(IList<ListNode?> lists)
         {
             if (lists == null || lists.Count == 0)
                 return null;
 
-            ListNode dummy = new(0);
-            ListNode current = dummy;
-            SortedSet<(int val, ListNode node)> minHeap = [];
-
-            foreach (ListNode? list in lists)
+            ListNode?[] work = [.. lists];
+            for (int step = 1; step < work.Length; step *= 2)
             {
-                if (list != null)
-                    minHeap.Add((list.Val, list));
+                for (int i = 0; i + step < work.Length; i += step * 2)
+                {
+                    work[i] = MergeTwo(work[i], work[i + step]);
+                }
             }
 
-            while (minHeap.Count > 0)
-            {
-                (int val, ListNode node) = minHeap.Min;
-                minHeap.Remove(minHeap.Min);
-                current.Next = node;
-                current = current.Next;
+            return work[0];
+        }
 
-                if (node.Next != null)
-                    minHeap.Add((node.Next.Val, node.Next));
+        private static ListNode? MergeTwo(ListNode? a, ListNode? b)
+        {
+            ListNode dummy = new();
+            ListNode tail = dummy;
+            while (a != null && b != null)
+            {
+                if (a.Val <= b.Val)
+                {
+                    tail.Next = a;
+                    a = a.Next;
+                }
+                else
+                {
+                    tail.Next = b;
+                    b = b.Next;
+                }
+                tail = tail.Next;
             }
 
+            tail.Next = a ?? b;
             return dummy.Next;
         }
     }

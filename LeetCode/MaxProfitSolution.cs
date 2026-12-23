@@ -1,4 +1,4 @@
-﻿namespace Application.LeetCode.Examples
+﻿namespace LeetCode.Solutions
 {
     public static class MaxProfitSolution
     {
@@ -36,20 +36,17 @@ Explanation: In this case, no transaction is done, i.e. max profit = 0.
 
         public static int MaxProfit(int[] prices)
         {
-            int n = prices.Length;
-            if (n < 2) return 0;
-
-            int[,] dp = new int[n, 3];
-
-            for (int i = 1; i < n; i++)
+            // Best balance after each step: first buy, first sale, second buy, second sale.
+            int buy1 = int.MinValue, sell1 = 0, buy2 = int.MinValue, sell2 = 0;
+            foreach (int price in prices)
             {
-                for (int j = 1; j <= 2; j++)
-                {
-                    dp[i, j] = Math.Max(dp[i - 1, j], dp[i - 1, j - 1] + prices[i] - prices[i - 1]);
-                }
+                buy1 = Math.Max(buy1, -price);
+                sell1 = Math.Max(sell1, buy1 + price);
+                buy2 = Math.Max(buy2, sell1 - price);
+                sell2 = Math.Max(sell2, buy2 + price);
             }
 
-            return dp[n - 1, 2];
+            return sell2;
         }
     }
 }

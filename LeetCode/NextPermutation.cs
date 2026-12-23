@@ -1,4 +1,4 @@
-﻿namespace Application.LeetCode.Examples;
+﻿namespace LeetCode.Solutions;
 public static class NextPermutation
 {
     /* A permutation of an array of integers is an arrangement of its members into a sequence or linear order.

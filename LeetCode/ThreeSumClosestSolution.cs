@@ -1,4 +1,4 @@
-﻿namespace Application.LeetCode_Examples;
+﻿namespace LeetCode.Solutions;
 public static class ThreeSumClosestSolution
 {
     public static int ThreeSumClosest(int[] nums, int target)
